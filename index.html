@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<!--
+    GARDEN TASK MANAGER — HTML INDEX
+    HTML-01  Document settings and stylesheet
+    HTML-02  Header and backup controls
+    HTML-03  Notifications and dashboard statistics
+    HTML-04  Garden area navigation and task content
+    HTML-05  Footer and storage information
+    HTML-06  Edit and photo preview dialogs
+    HTML-07  Photo input and application script
+-->
+<html lang="en">
+<head>
+    <!-- ===== [HTML-01] Document settings and stylesheet ===== -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="color-scheme" content="light">
+    <title>Garden Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="wrap">
+        <!-- ===== [HTML-02] Header and backup controls ===== -->
+        <header class="top">
+            <div>
+                <div class="eyebrow">GARDEN LOG</div>
+                <h1>Garden Task Manager</h1>
+                <div class="muted">Manage garden tasks, completion dates, and photos in one place.</div>
+            </div>
+            <div class="actions">
+                <button id="export">Export Backup</button>
+                <button id="import">Import Backup</button>
+                <input type="file" id="importFile" accept=".json,application/json" hidden>
+            </div>
+        </header>
+
+        <!-- ===== [HTML-03] Notifications and dashboard statistics ===== -->
+        <div id="notice" class="notice" role="status" hidden></div>
+        <section class="stats" aria-label="Task Overview">
+            <div class="stat">
+                <span>Total Areas</span>
+                <b id="areaCount">0</b>
+            </div>
+            <div class="stat">
+                <span>Total Tasks</span>
+                <b id="taskCount">0</b>
+            </div>
+            <div class="stat">
+                <span>Incomplete</span>
+                <b id="openCount">0</b>
+            </div>
+            <div class="stat">
+                <span>Completed</span>
+                <b id="doneCount">0</b>
+            </div>
+        </section>
+
+        <!-- ===== [HTML-04] Garden area navigation and task content ===== -->
+        <div class="layout">
+            <aside class="panel">
+                <div class="sidehead">
+                    <strong>Garden Areas</strong>
+                    <button id="addArea" class="primary small">+ Add Area</button>
+                </div>
+                <nav id="areas" class="areas" aria-label="Select an Area"></nav>
+            </aside>
+            <section class="panel" aria-label="Tasks by Area" id="content"></section>
+        </div>
+
+        <!-- ===== [HTML-05] Footer and storage information ===== -->
+        <footer class="foot">
+            <span id="saveState" role="status">Checking storage…</span><br>This app stores data in your current browser. Clearing browser data, moving the file, or switching devices may make your records unavailable. Export backups regularly. Automatic syncing across devices is not supported.
+        </footer>
+    </main>
+
+    <!-- ===== [HTML-06] Edit and photo preview dialogs ===== -->
+    <dialog id="editDialog">
+        <form id="editForm">
+            <h2 id="dialogTitle"></h2>
+            <div id="fields"></div>
+            <div class="dialogactions">
+                <button type="button" id="cancel">Cancel</button>
+                <button type="submit" class="primary">Save</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="photoDialog" class="previewdialog">
+        <div class="dialogactions">
+            <button id="closePhoto">Close</button>
+        </div>
+        <img id="bigPhoto" alt="Enlarged task photo">
+    </dialog>
+
+    <!-- ===== [HTML-07] Photo input and application script ===== -->
+    <input type="file" id="photoFile" accept="image/*" multiple hidden>
+    <script src="script.js"></script>
+</body>
+</html>
